@@ -2,14 +2,15 @@
 
 AI-powered development toolkit for iOS apps and backends, with reusable agents, skills, and workflows for planning, coding, review, testing, and releases.
 
-## Included in 0.2.0
+## Included in 0.3.0
 
 - **[publish-app-release](skills/publish-app-release/SKILL.md)**: prepare App Store Description and What's New in the app's requested locales; manage authorized versioning and GitHub release stages; create and verify signed archives; export IPAs; upload to App Store Connect.
+- **[add-app-release-on-review](skills/add-app-release-on-review/SKILL.md)**: create or reuse an App Store Connect version, attach the intended uploaded build, save localized release notes, and submit it to App Review. Confirms the actual submission status and also supports explicit draft-only requests.
 - A standard-library Python CLI with signing, identity, provenance, dSYM, and duplicate-upload checks.
 - Offline tests that use fake external tools and never build, sign, or upload a real app.
 - Client packaging for Codex, Claude Code, and DeepSeek Harness: the DSH plugin bundle in `package.json`, `cordis.patch.yml`, and [`dsh/index.mjs`](dsh/index.mjs) serves the same `skills/` directory in DSH sessions.
 
-The release skill supports iOS app repositories with `.xcodeproj` or `.xcworkspace` containers, explicit or unambiguous scheme selection, independent scheme/target names, and custom build configurations. It reads application identity and release conventions from the selected checkout. Backend skills are planned; none are included in this version.
+The release skill supports iOS app repositories with `.xcodeproj` or `.xcworkspace` containers, explicit or unambiguous scheme selection, independent scheme/target names, and custom build configurations. The review skill works with the selected app's existing uploaded builds. Both resolve the application from the user's release context, without hardcoded app identifiers. Backend skills are planned; none are included in this version.
 
 ## Install in Codex
 
@@ -72,17 +73,29 @@ Use $publish-app-release to prepare App Store metadata for the current version i
 Use $publish-app-release to create a signed archive of the current version. Archive only.
 ```
 
+After uploading a build, invoke the App Review skill with the version and, when needed, the build number:
+
+```text
+Use $add-app-release-on-review to submit version X.Y.Z (build N) of the selected app to App Review.
+```
+
+The plugin-qualified form is `ai-app-foundry:add-app-release-on-review`. With a version alone it sends the submission through **Submit for Review**; use an explicit draft-only request to stop before sending. **Ready for Review** is a draft state, while **Waiting for Review** confirms the submission is queued. A repeat invocation checks the existing submission instead of creating a duplicate. The review workflow preserves an existing release policy and defaults to manual release for a new version without one.
+
 In Claude Code, invoke it as `/ai-app-foundry:publish-app-release` or describe the task and Claude loads the skill automatically:
 
 ```text
 /ai-app-foundry:publish-app-release prepare App Store metadata for the current version in English and Spanish
 ```
 
+Use `/ai-app-foundry:add-app-release-on-review` for App Review submissions.
+
 In DSH, describe the task and the agent loads the skill from its catalog, or invoke it explicitly by name:
 
 ```text
 /publish-app-release prepare App Store metadata for the current version in English and Spanish
 ```
+
+Use `/add-app-release-on-review` for the same submission workflow in DSH.
 
 Only requested stages run. Installing this plugin does not publish a release, upload a build, change App Store metadata, or submit an app for review.
 

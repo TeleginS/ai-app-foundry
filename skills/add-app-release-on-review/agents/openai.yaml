@@ -1,0 +1,4 @@
+interface:
+  display_name: "Submit App for Review"
+  short_description: "Submit an uploaded iOS version to App Review"
+  default_prompt: "Use $add-app-release-on-review to submit the uploaded iOS version in this app checkout to App Review."

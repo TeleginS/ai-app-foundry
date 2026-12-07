@@ -241,7 +241,7 @@ Read [references/app-store-build.md](references/app-store-build.md) before this 
 4. Respect the CLI's upload receipt. `already_uploaded` completes the transport stage without another upload. Exit code `5`, interruption, or a receipt with an unknown outcome requires reconciliation; do not delete receipts, relocate/rebuild an archive, or change upload tools to bypass duplicate protection.
 5. After successful transport, check the exact version/build's processing state through an authenticated App Store Connect surface when available. Distinguish upload acceptance from Processing, Complete, and rejection. A pending processing state is reported accurately; it does not justify another upload.
 
-Preserve any verified GitHub Release and completed archive if Apple distribution fails, and report which stages succeeded and which need attention. Follow the reference's bounded correction/retry rules; do not repeat the simulator build solely to archive the same source. App Review submission, tester distribution, public App Store release, and metadata edits remain separate actions.
+Preserve any verified GitHub Release and completed archive if Apple distribution fails, and report which stages succeeded and which need attention. Follow the reference's bounded correction/retry rules; do not repeat the simulator build solely to archive the same source. App Review submission, tester distribution, public App Store release, and metadata edits remain separate actions. When the user also requests App Review submission, continue with [add-app-release-on-review](../add-app-release-on-review/SKILL.md) after upload, carrying forward the verified app/version/build and existing authorization.
 
 ## Final verification
 
