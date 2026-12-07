@@ -122,6 +122,8 @@ Archive/export/upload requires macOS, Xcode, Python 3.9+, and an appropriate sig
 
 ## Develop and validate
 
+The **PR tests** GitHub Actions workflow runs all offline Python and DSH tests, JavaScript syntax checks, and plugin version consistency checks when a pull request is opened, updated, or reopened. It uses Ubuntu, Python 3.12, and Node.js 22; no Apple credentials or signing tools are needed.
+
 From the repository root:
 
 ```bash
